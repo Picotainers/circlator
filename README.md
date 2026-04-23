@@ -1,7 +1,18 @@
 # circlator
-Small compatibility-focused container for `circlator`.
+Small source-built container for `circlator`.
 
-## how to use
+## Quick Usage
+
 ```bash
-docker run --rm -v "$(pwd):/data" picotainers/circlator:latest --help
+# Pull the image
+docker pull docker.io/picotainers/circlator:latest
+
+# Run the tool
+docker run --rm docker.io/picotainers/circlator:latest circlator --help
+```
+
+## Run with mounted local data
+
+```bash
+docker run --rm -v "$(pwd):/data" docker.io/picotainers/circlator:latest circlator --help
 ```

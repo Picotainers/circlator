@@ -3,6 +3,7 @@
 FROM python:3.11-slim-bookworm AS builder
 
 ARG DEBIAN_FRONTEND=noninteractive
+ARG CIRCLATOR_VERSION=v1.5.5
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     git \
@@ -15,7 +16,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /build
-RUN git clone --depth 1 https://github.com/sanger-pathogens/circlator.git circlator
+RUN git clone --depth 1 --branch "${CIRCLATOR_VERSION}" https://github.com/sanger-pathogens/circlator.git circlator
 WORKDIR /build/circlator
 RUN pip install --no-cache-dir --prefix=/install .
 

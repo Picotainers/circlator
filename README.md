@@ -1,18 +1,26 @@
 # circlator
-Small source-built container for `circlator`.
+
+[Circlator](https://github.com/sanger-pathogens/circlator) improves and circularizes genome assemblies, especially for bacterial genomes built from long-read data.
 
 ## Quick Usage
 
 ```bash
-# Pull the image
-docker pull docker.io/picotainers/circlator:latest
-
-# Run the tool
 docker run --rm docker.io/picotainers/circlator:latest circlator --help
 ```
 
-## Run with mounted local data
+## Usage
 
 ```bash
-docker run --rm -v "$(pwd):/data" docker.io/picotainers/circlator:latest circlator --help
+# Show help
+docker run --rm docker.io/picotainers/circlator:latest circlator --help
+
+# Example command pattern (replace with your assembly inputs)
+docker run --rm -v "$(pwd):/data" docker.io/picotainers/circlator:latest \
+  circlator all /data/assembly.fasta /data/reads.fastq /data/output
+```
+
+## Building
+
+```bash
+docker build -t docker.io/picotainers/circlator:latest .
 ```
